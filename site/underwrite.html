@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#151329" />
+    <title>AI earnings review · AI Margin Intelligence</title>
+    <link rel="stylesheet" href="underwrite.css" />
+    <link rel="icon" href="ami.svg" />
+    <script defer src="claim-model.js"></script>
+    <script defer src="deal-sample.js"></script>
+    <script defer src="underwrite.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a
+          class="home"
+          href="index.html"
+          aria-label="AMI Deal review — AI Margin Intelligence home"
+          ><img width="65" height="34" src="ami.svg" alt="AMI" /><span
+            >Deal review</span
+          ></a
+        >
+        <nav>
+          <button id="openImport">Import CSVs</button
+          ><button id="export">Export memo <span>↗</span></button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>This workspace requires JavaScript.</noscript>
+      <div class="intro">
+        <div>
+          <div class="kicker" id="case"></div>
+          <h1>AI earnings review</h1>
+          <p>How much of management’s annual AI earnings claim holds up?</p>
+        </div>
+        <button id="method" class="text">How this works <span>↗</span></button>
+      </div>
+      <div class="layout">
+        <section class="bridge">
+          <div class="topline">
+            <h2>From claim to scenario</h2>
+            <span>Annual · USD</span>
+          </div>
+          <div id="summary" aria-live="polite"></div>
+          <div id="waterfall" aria-hidden="true"></div>
+          <div class="notes" id="notes"></div>
+        </section>
+        <section class="settings">
+          <div class="banner">
+            <h2 id="valLabel">Illustrative value gap</h2>
+            <strong id="value"></strong>
+            <p id="equation"></p>
+          </div>
+          <form id="sliders">
+            <div class="topline">
+              <h2>Stress test</h2>
+              <button type="reset">Reset ↺</button>
+            </div>
+            <label
+              >Enterprise value / EBITDA <output for="multiple"></output
+              ><input id="multiple" type="range" min="1" max="30" value="10"
+            /></label>
+            <label
+              >AI revenue retained <output for="retention"></output
+              ><input
+                id="retention"
+                type="range"
+                min="0"
+                max="100"
+                value="100"
+                step="5"
+            /></label>
+            <label
+              >Inference volume <output for="load"></output
+              ><input
+                id="load"
+                type="range"
+                min="50"
+                max="300"
+                value="100"
+                step="5"
+            /></label>
+            <label
+              >Cost per inference <output for="rate"></output
+              ><input
+                id="rate"
+                type="range"
+                min="50"
+                max="200"
+                value="100"
+                step="5"
+            /></label>
+            <p id="threshold"></p>
+          </form>
+        </section>
+      </div>
+      <section id="ledger">
+        <div class="topline">
+          <h2>Evidence review</h2>
+          <button class="text" id="controls">9 controls matched ↗</button>
+        </div>
+        <p>
+          Open a line to inspect the source amounts or withhold a benefit from
+          the scenario.
+        </p>
+        <div id="lines"></div>
+        <div class="topline under">
+          <button class="text" id="download">Download review CSV ↓</button
+          ><button class="text" id="reset">Restore fictional case ↺</button>
+        </div>
+      </section>
+      <section class="questions">
+        <div class="kicker">Management meeting</div>
+        <h2>What to verify next</h2>
+        <div id="asks"></div>
+      </section>
+      <footer>
+        <p>
+          Illustrative diligence screen. Source labels are supplied by the
+          analyst. No accounting opinion, investment advice or determination of
+          fair value.
+        </p>
+        <a
+          href="mailto:asish.singh@alumni.ashoka.edu.in?subject=AI%20earnings%20review"
+          >Email Asish ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <button id="dismiss" aria-label="Close dialog">×</button>
+      <div id="content"></div>
+    </dialog>
+    <template id="importTemplate">
+      <h2 id="panelTitle">Import a deal</h2>
+      <p>
+        Start with the two sample files. Use opaque IDs and remove all names,
+        personal data and confidential text. Files stay in this tab. Reloading
+        clears your changes.
+      </p>
+      <div class="downloads">
+        <button class="text" id="getClaims">Claims CSV ↓</button
+        ><button class="text" id="getEvidence">Evidence CSV ↓</button>
+      </div>
+      <details>
+        <summary>File rules &amp; required columns</summary>
+        <p>
+          One case per pair. Use plain UTF-8, comma-separated fields without
+          quotes. Key fields must start with an uppercase letter and use only
+          A–Z, 0–9, underscores or hyphens. Maximum 32 characters. Use positive
+          or zero USD amounts with up to two decimals. No thousands separators.
+        </p>
+        <p>
+          <b>Claims</b> lists annual amounts by item, including zero for costs
+          missing from the plan. At least one benefit and an inference line are
+          required. Use one of these kinds and the corresponding evidence
+          categories.
+        </p>
+        <ul>
+          <li>revenue → recognized or pipeline</li>
+          <li>savings → removed or capacity</li>
+          <li>inference → invoice</li>
+          <li>review → payroll</li>
+          <li>overhead → ledger</li>
+        </ul>
+        <p>
+          <b>Evidence</b> covers three consecutive closed months. Aggregate each
+          item by month and basis. Give every row a unique source ID. Include
+          explicit zeros for confirmed zero amounts. Supply independent TOTAL
+          rows per month for revenue, savings and cost, excluding pipeline and
+          capacity. Claims and evidence must use the same case ID.
+        </p>
+        <p>
+          Up to 100 items and 4,000 evidence rows. For sensitive work use the
+          offline copy on an approved device. Never put deal data on GitHub.
+        </p>
+      </details>
+      <form id="files">
+        <label
+          >Management claims
+          <input type="file" id="claims" accept=".csv,text/csv" required
+        /></label>
+        <label
+          >Monthly evidence
+          <input type="file" id="evidence" accept=".csv,text/csv" required
+        /></label>
+        <p role="alert" id="error"></p>
+        <button class="solid">Reconcile &amp; replace current case</button>
+      </form></template
+    >
+    <template id="methodTemplate">
+      <h2 id="panelTitle">Screening rules</h2>
+      <p>
+        This checks the incremental annual impact of AI against a baseline
+        without that initiative. Exclude amounts already in the baseline. Use
+        recurring items on the same accounting basis. The analyst decides
+        whether the figures and periods are representative.
+      </p>
+      <ol>
+        <li>
+          Match three consecutive months to independent totals for recognized
+          incremental AI revenue, expenses removed and recurring costs.
+        </li>
+        <li>
+          Multiply each eligible three-month total by four. Exclude pipeline and
+          the estimated value of time freed up. Only include labor savings when
+          the expense has gone away.
+        </li>
+        <li>
+          Use the lower of claimed and observed benefits, and the higher of
+          planned and observed costs. This conservative screen is a design
+          choice. A benefit can also be held out manually.
+        </li>
+        <li>
+          Apply retention to screened revenue. Multiply screened inference
+          expense by relative volume and unit cost. Keep all other amounts flat.
+          Model commitments and step costs separately.
+        </li>
+        <li>
+          Multiply the gap in annual earnings by a selected EV/EBITDA multiple,
+          assuming other earnings and the multiple stay fixed. This assumes the
+          modeled difference flows through to recurring EBITDA. The result is a
+          sensitivity only.
+        </li>
+      </ol>
+      <p>
+        Matching totals checks arithmetic. It cannot authenticate documents,
+        detect undisclosed expenses or prove causality. Review the largest items
+        with finance before using a scenario.
+      </p>
+    </template>
+    <section id="paper"></section>
+  </body>
+</html>

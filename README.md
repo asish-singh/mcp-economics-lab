@@ -14,6 +14,14 @@ Which AI features cost more to deliver than customers pay? Compare customer bill
 
 Open `site/index.html` locally or use the [staging site](https://mcp-lab-preview.asishsingh.in/). The [illustrative model](site/margin-model.js) runs on your device with fixed fictional inputs. It does not connect to billing systems. Contribution excludes overhead. These scenarios are separate from the historical MCP study below.
 
+## AI deal underwriting
+
+[**Open the AI earnings review**](https://mcp-lab-preview.asishsingh.in/underwrite.html) · [Data preparation and methodology](docs/underwriting.md)
+
+A seller claims $3 million in annual AI earnings. Which components can the deal team trace to closed months? In the fictional Atlas case, $1 million survives a conservative screen. Investigate revenue still in the pipeline, labor capacity with no expense reduction, and recurring delivery costs. Withhold an item, stress usage or rates, then export the evidence schedule and a committee memo.
+
+Atlas is a separate example from Beacon. Run it offline by opening `site/underwrite.html` in a local checkout. Use **Import CSVs** to get the two sample files or review your own prepared inputs. Never commit deal data.
+
 ## MCP Economics Lab
 
 [**Open the pricing simulator**](https://mcp-lab-preview.asishsingh.in/replay.html) · [Sample decision memo (PDF)](site/pricing-memo.pdf) · [Dataset](data/runs.csv) · [Methods](docs/method.md)

@@ -1180,3 +1180,7 @@ html:not(.moving) #case {
     justify-content: flex-end;
   }
 }
+
+/* Fit the deal review alongside the original chapters on short screens. */
+#chapters nav a{font-size:min(8vw,10.3svh)}
+@media(max-width:600px){#chapters nav a{font-size:min(13vw,9svh)}}
