@@ -16,12 +16,13 @@
     />
     <meta property="og:image" content="https://mcp-lab-preview.asishsingh.in/preview.png" />
     <title>MCP Economics Lab — Who pays when an AI agent fails?</title>
-    <link rel="icon" type="image/svg+xml" href="mark.svg" />
-    <link rel="stylesheet" href="lab.css" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg?v=2" />
+    <link rel="stylesheet" href="lab.css?v=2" />
     <script src="panel.js" defer></script>
     <script src="engine.js" defer></script>
     <script src="impact.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="app.js?v=2" defer></script>
+    <script src="motion.js" defer></script>
   </head>
   <body>
     <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,66 +35,87 @@
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v14m-6-6 6 6 6-6M4 21h16" /></symbol>
     </svg>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap top">
-      <a class="brand" href="#main"
-        ><img src="mark.svg" width="36" height="36" alt="" />MCP Economics Lab</a
-      >
-      <nav aria-label="Main">
-        <a href="#study">Study</a><a href="#simulator">Simulator</a><a href="#method">Method</a
-        ><a class="gh" href="https://github.com/asish-singh/mcp-economics-lab"
-          >GitHub <svg><use href="#ext" /></svg
-        ></a>
-      </nav>
-      <a href="#contact" class="btn outline"
-        >Get in touch <svg><use href="#arr" /></svg
-      ></a>
-    </header>
-    <main id="main">
-      <div class="wrap hero">
-        <div class="opening">
-          <div class="kicker"><i></i>Independent research by Asish Singh</div>
-          <h1>Who pays when<br />an AI agent <em>fails?</em></h1>
-          <p>
-            An agent can make dozens of tool calls and still leave the job unfinished. See what
-            customers would pay per call, per result, or a mix of both.
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="#simulator"
-              >Try the simulator <svg><use href="#arr" /></svg></a
-            ><a class="text" href="#study"
-              >Read the study <svg><use href="#down" /></svg
-            ></a>
-          </div>
-        </div>
-        <figure
-          class="art"
-          aria-label="Illustrative receipt at two cents per attempt, for all 336 runs."
+    <div class="mast">
+      <header class="wrap top">
+        <a class="brand" href="#main"
+          ><img src="mark.svg?v=2" width="38" height="38" alt="" />MCP Economics Lab</a
         >
-          <svg class="weave" role="presentation" viewBox="0 0 640 620" aria-hidden="true">
-            <g id="threads"></g>
-          </svg>
-          <div class="receipt">
-            <div class="receipt-title">
-              <span class="rmark">///</span> MCPMark <small>01 / 01</small>
+        <nav aria-label="Main">
+          <a href="#study">Research</a><a href="#simulator">Simulator</a><a href="#method">Method</a>
+          <a class="gh" href="https://github.com/asish-singh/mcp-economics-lab"
+            >GitHub <svg><use href="#ext" /></svg
+          ></a>
+        </nav>
+        <a href="#contact" class="btn outline"
+          >Get in touch <svg><use href="#ext" /></svg
+        ></a>
+      </header>
+      <div id="main" class="wrap" tabindex="-1" role="region" aria-label="Agent pricing replay">
+        <div class="hero">
+          <div class="opening">
+            <div class="kicker"><i></i>AI pricing research &nbsp; / &nbsp; Asish Singh</div>
+            <h1>Who pays when<br />an AI agent <em>fails?</em></h1>
+            <p>
+              A task can fail after dozens of billable calls. Replay 336 agent runs and see how four
+              pricing models change what customers pay.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#simulator"
+                >Try the simulator <svg><use href="#arr" /></svg
+              ></a>
+              <a class="text" href="#study"
+                >Read the study <svg><use href="#down" /></svg
+              ></a>
             </div>
-            <div class="dashes"></div>
-            <div class="receipt-label">SAMPLE RECEIPT &nbsp; • &nbsp; USD</div>
-            <div class="receipt-row"><span>336 runs</span><span>5,720 calls</span></div>
-            <div class="receipt-row"><span>Rate per call</span><span>$0.02</span></div>
-            <div class="dashes"></div>
-            <div class="receipt-row"><span>Passed runs</span><span>$27.54</span></div>
-            <div class="receipt-row"><span>Failed runs</span><span class="highlight">$86.86</span></div>
-            <div class="dashes"></div>
-            <div class="receipt-row big"><span>Total</span><span>$114.40</span></div>
-            <div class="barcode"></div>
-            <div class="receipt-label">SIMULATION &nbsp; / &nbsp; NO REAL CHARGES</div>
           </div>
-        </figure>
+          <figure
+            class="meter"
+            aria-label="Illustrative bill for a failed 34-call Notion task, priced at two cents per attempt."
+          >
+            <canvas id="flow" aria-hidden="true"></canvas>
+            <div class="readout" aria-hidden="true">
+              <span>Simulated bill</span>
+              <strong id="amount">$0.68</strong>
+              <span id="times">34 × $0.02</span>
+            </div>
+          </figure>
+        </div>
+        <div class="player" id="replay">
+          <button type="button" id="play" aria-label="Pause replay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 6v12M16 6v12" /></svg>
+          </button>
+          <div class="trackName">
+            <a
+              href="https://huggingface.co/datasets/Jakumetsu/mcpmark-trajectory-log/blob/e50578f0ab904d8e6a7c576c387c1e76ae482c89/mcpmark-v1-0905/gpt-5-low__notion/run-2/python_roadmap__learning_metrics_dashboard/meta.json"
+              target="_blank"
+              rel="noopener"
+              >Run source <svg><use href="#ext" /></svg
+            ></a>
+            <span>GPT-5 low &nbsp; / &nbsp; Notion</span>
+          </div>
+          <div class="scrubber">
+            <div id="ticks" aria-hidden="true"></div>
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="34"
+              step="1"
+              value="34"
+              aria-label="Replay tool calls"
+            />
+          </div>
+          <div class="counter">
+            <strong id="calls">34</strong> / <span id="callTotal">34</span> calls
+          </div>
+          <div class="status"><i></i><span id="outcome">Task failed</span></div>
+        </div>
       </div>
+    </div>
+    <main>
       <section class="wrap study" id="study">
         <div class="section-label">
-          <span class="mono">01 &nbsp; / &nbsp; The study</span
-          ><span>Notion tasks &nbsp;·&nbsp; MCPMark v1-0905</span>
+          <span class="mono">The study</span><span>Notion tasks &nbsp;·&nbsp; MCPMark v1-0905</span>
         </div>
         <div class="study-intro">
           <h2>Where did the <br />calls go?</h2>
@@ -120,6 +142,36 @@
         >
           <span>24.1%</span><span>75.9%</span>
         </div>
+        <div class="explore">
+          <div class="chooseHeading">
+            <h3>Replay a run</h3>
+            <span>Each bar is one run. Height shows calls.</span>
+          </div>
+          <div class="plot">
+            <div id="stems" aria-hidden="true"></div>
+            <input
+              id="pick"
+              type="range"
+              min="0"
+              max="335"
+              value="0"
+              aria-label="Select an agent run"
+            />
+          </div>
+          <div class="selection">
+            <div>
+              <b id="runTask"></b>
+              <span id="runDetails"></span>
+            </div>
+            <button type="button" class="btn" id="watch">
+              Replay <svg viewBox="0 0 24 24"><path d="M7 5L18 12L7 19Z" /></svg>
+            </button>
+          </div>
+          <p>
+            Drag across the chart or use the arrow keys to choose a run. The replay uses recorded call
+            counts and outcomes with illustrative timing and a hypothetical $0.02 per call.
+          </p>
+        </div>
         <div class="insight">
           <strong>What a cap changes</strong>
           <p>
@@ -135,7 +187,7 @@
       <section id="simulator" class="lab">
         <div class="wrap">
           <div class="section-label">
-            <span class="mono">02 &nbsp; / &nbsp; Pricing simulator</span
+            <span class="mono">Pricing simulator</span
             ><button type="button" id="reset">Reset assumptions ↺</button>
           </div>
           <h2>Same work. Different bills.</h2>
@@ -259,7 +311,7 @@
       </section>
       <section id="method" class="wrap method">
         <div class="section-label">
-          <span class="mono">03 &nbsp; / &nbsp; Evidence</span
+          <span class="mono">Evidence</span
           ><a class="text" href="https://github.com/asish-singh/mcp-economics-lab"
             >View the code <svg><use href="#ext" /></svg
           ></a>
@@ -378,7 +430,7 @@
     </main>
     <footer class="wrap">
       <a class="brand" href="#main"
-        ><img src="mark.svg" alt="" width="28" height="28" />MCP Economics Lab</a
+        ><img src="mark.svg?v=2" alt="" width="28" height="28" />MCP Economics Lab</a
       ><span
         >By <a href="https://github.com/asish-singh">Asish Singh</a> &nbsp; · &nbsp; December 2026</span
       ><a href="#main" class="text">Back to top ↑</a>

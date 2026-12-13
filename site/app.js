@@ -20,23 +20,6 @@ const historyRows = panel.rows.map(([task, model, trial, calls, verified]) => ({
 }));
 let localRows, exportTable;
 
-function linework() {
-  // One family of tilted ellipses, like the guilloche lines on a banknote.
-  for (let i = 0; i < 116; i++) {
-    const t = i / 115,
-      a = 2 * Math.PI * t;
-    const ellipse = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
-    const specs = {
-      cx: 320 + 28 * Math.sin(2 * a),
-      cy: 310 + 27 * Math.cos(2 * a),
-      rx: 276 + 17 * Math.cos(3 * a),
-      ry: 123 + 32 * Math.sin(3 * a),
-      transform: "rotate(" + (t * 180 - 24) + " 320 310)",
-    };
-    for (const k in specs) ellipse.setAttribute(k, specs[k]);
-    $("threads").append(ellipse);
-  }
-}
 function render() {
   showImpact();
   const value = $("population").value,
@@ -451,5 +434,5 @@ $("toImpact").onclick = () => {
   $("impact").open = true;
 };
 if (location.hash === "#impact") $("impact").open = true;
-linework();
+
 render();

@@ -8,6 +8,8 @@ An agent can call a tool successfully and still leave the job unfinished. If you
 
 This lab replays the same runs through four billing rules. It shows what each rule charges, how much of that bill comes from unfinished work, and how much the total changes when the completion rate shifts. You can test anonymous counts in your browser or use the Python CLI. No sign-in, API key or package installation.
 
+[Explore the 336 runs](https://mcp-lab-preview.asishsingh.in/#study). Select a bar to replay a run, pause at any call, and open the source record. Each replay uses the benchmark’s call count and outcome. The timing and two-cent rate are illustrative. The animated meter is drawn locally and respects reduced-motion settings.
+
 ## A cap lowers the bill. Does it solve the problem?
 
 In this [MCPMark](https://github.com/eval-sys/mcpmark) sample, 266 of 336 runs failed task verification. Those runs accounted for 4,343 of 5,720 attempted calls. Assume two cents per attempted call and compare the following rules.

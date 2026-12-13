@@ -12,4 +12,5 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - run: node --test tests/engine.test.cjs
       - run: node --check site/app.js
+      - run: node --check site/motion.js
       - run: git diff --exit-code
