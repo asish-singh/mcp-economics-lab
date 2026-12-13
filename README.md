@@ -1,0 +1,71 @@
+# MCP Economics Lab
+
+[**Open the pricing simulator**](https://mcp-lab-preview.asishsingh.in/) · [Sample decision memo (PDF)](site/pricing-memo.pdf) · [Dataset](data/runs.csv) · [Methods](docs/method.md)
+
+[![Who pays when an AI agent fails? 336 agent runs, 5,720 tool calls and four ways to charge for the same work.](site/preview.png)](https://mcp-lab-preview.asishsingh.in/)
+
+An agent can call a tool successfully and still leave the job unfinished. If you run a software product that other agents use through the Model Context Protocol (MCP), which part of that work should your customer pay for?
+
+This lab replays the same runs through four billing rules. It shows what each rule charges, how much of that bill comes from unfinished work, and how much the total changes when the completion rate shifts. You can test anonymous counts in your browser or use the Python CLI. No sign-in, API key or package installation.
+
+## A cap lowers the bill. Does it solve the problem?
+
+In this [MCPMark](https://github.com/eval-sys/mcpmark) sample, 266 of 336 runs failed task verification. Those runs accounted for 4,343 of 5,720 attempted calls. Assume two cents per attempted call and compare the following rules.
+
+| Rule | Sample bill | Charges on failed runs | Share |
+|---|---:|---:|---:|
+| Every attempt | $114.40 | $86.86 | 75.9% |
+| Up to 20 calls per run | $85.70 | $65.70 | 76.7% |
+| Capped calls + $0.41 per verified pass | $114.40 | $65.70 | 57.4% |
+| Verified passes only, about $1.6343 each | $114.40 | $0.00 | 0% |
+
+The cap cuts the bill by 25.1%. Its share associated with failed runs barely moves. A hybrid price restores the original total while moving $28.70 of charges to verified work. That arithmetic holds only for this mix of runs.
+
+**How stable is that price?** We set the hybrid and outcome fees on three trials at a time and applied them unchanged to the fourth. Relative to that trial's per-call bill, the hybrid ranged from −13.6% to +16.2%. Outcome-only pricing ranged from −29.1% to +49.9%. [Inspect the four comparisons](docs/method.md#frozen-fees).
+
+These are historical, deliberately challenging Notion benchmark tasks. All prices are illustrative. The archive records task success, which a third-party software provider might never see. A failed run can include useful work. This study cannot establish customer failure rates, willingness to pay, cost to serve, or actual vendor bills.
+
+## Try a workflow
+
+1. Open [the simulator](https://mcp-lab-preview.asishsingh.in/#simulator) or open `site/index.html` locally after downloading the repository.
+2. Adjust the price and cap. Switch models or choose **Use my own CSV**. The browser processes the two numeric columns locally. Private rows never need to enter the repository.
+3. Expand the test below the chart to see what happens when prices stay fixed on different runs. Download the comparison for your pricing discussion.
+
+Use one row per attempt, including failures. Set `verified` to 1 only when your agreed success condition is met. Leave customer data, IDs, prompts, transcripts and credentials out of the file. Start with the [synthetic template](site/example.csv).
+
+```csv
+calls,verified
+12,1
+39,0
+```
+
+### Reproduce with Python 3.10+
+
+```sh
+python3 replay.py
+python3 replay.py --holdouts
+python3 replay.py --model gpt-5-low --cap 10 --cents 3
+python3 replay.py --csv site/example.csv --json
+```
+
+The machine-readable output uses cents. The static site and CLI both run without network access. To validate the original 672 public source files, run `python3 scripts/collect.py` with internet access. Use `--cache /path/to/cache` to keep derived summaries for interrupted runs. The optional check reads data and never executes recorded actions.
+
+### Verify the implementation
+
+```sh
+python3 -m unittest discover -s tests
+node --test tests/engine.test.cjs
+python3 scripts/build.py
+```
+
+Node 20+ is only needed for the browser-engine tests. Tests compare browser and Python calculations across all three configurations and the pooled sample. The build regenerates `site/panel.js` from the [336 derived observations](data/runs.csv). The site has no external runtime dependencies.
+
+## Commercial use
+
+**For software product leaders and PE operating teams.** Before deciding to bill for agent usage, pick an outcome the customer can verify. Agree on how retries, partial work and reversals count. Compare the proposed bill with today's bill on the same history, then test a separate period. Inspect the largest customer-level changes and the cost of serving failed runs before a rollout.
+
+I offer a [paid, single-workflow pricing review](docs/review.md) covering the billing event, four pricing options, delivery costs and a proposed launch test. [Contact Asish Singh on LinkedIn](https://www.linkedin.com/in/asishsingh) with your workflow and decision date. Please keep customer data out of messages and public issues.
+
+## Sources and reuse
+
+The [MCPMark public trajectory archive](https://huggingface.co/datasets/Jakumetsu/mcpmark-trajectory-log/tree/e50578f0ab904d8e6a7c576c387c1e76ae482c89) supplies the underlying observations. We include aggregate counts and links only. [Sources and licensing](NOTICE.md) cover data and fonts. Original code is [MIT licensed](LICENSE). Independent work by Asish Singh. The organizations referenced have not sponsored or endorsed this study.

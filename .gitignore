@@ -1,0 +1,12 @@
+.DS_Store
+*.py[cod]
+__pycache__/
+.env*
+.venv/
+cache/
+private/
+node_modules/
+*.log
+*.csv
+!data/runs.csv
+!site/example.csv

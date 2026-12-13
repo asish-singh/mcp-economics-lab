@@ -1,0 +1,6 @@
+<IfModule mod_headers.c>
+ Header set X-Robots-Tag "noindex, nofollow"
+ Header set X-Content-Type-Options "nosniff"
+ Header set Referrer-Policy "no-referrer"
+ Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+</IfModule>
