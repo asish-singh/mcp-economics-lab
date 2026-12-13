@@ -42,7 +42,9 @@ function render() {
     rate = +$("rate").value,
     cap = +$("cap").value;
   const rows =
-    value === "local" ? localRows : historyRows.filter((r) => value === "all" || r.model === +value);
+    value === "local"
+      ? localRows
+      : historyRows.filter((r) => value === "all" || r.model === +value);
   const d = lab.simulate(rows, cap, rate);
   stressTest(rows, cap, rate, value === "local");
   $("limit").value = cap;
@@ -181,20 +183,12 @@ $("download").onclick = () => {
   const a = document.createElement("a");
   a.download = "mcp-pricing-comparison.csv";
   a.href = URL.createObjectURL(
-    new Blob([exportTable.map((line) => line.join(",")).join("\r\n") + "\r\n"], { type: "text/csv" }),
+    new Blob([exportTable.map((line) => line.join(",")).join("\r\n") + "\r\n"], {
+      type: "text/csv",
+    }),
   );
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-};
-$("copy").onclick = async () => {
-  const message =
-    "Hi Asish, I’d like to discuss a paid MCP pricing review. Our workflow is ___. We’re deciding between ___ and ___ by ___. Can we discuss what we can verify and agree on scope and fees?";
-  try {
-    await navigator.clipboard.writeText(message);
-    $("copied").textContent = "Copied. Paste into LinkedIn and fill in the blanks.";
-  } catch {
-    $("copied").textContent = message;
-  }
 };
 const display = (t) => t.replace("__", " / ").replaceAll("_", " ");
 function records() {
@@ -205,7 +199,13 @@ function records() {
       a = document.createElement("a");
     const title = panel.tasks[row.task];
     a.href =
-      panel.base + panel.models[row.model] + "__notion/run-" + row.trial + "/" + title + "/meta.json";
+      panel.base +
+      panel.models[row.model] +
+      "__notion/run-" +
+      row.trial +
+      "/" +
+      title +
+      "/meta.json";
     a.textContent = models[row.model] + " · " + display(title);
     tr.insertCell().append(a);
     for (const v of [row.trial, row.calls, row.verified ? "Pass" : "Fail"])
@@ -276,7 +276,9 @@ function stressTest(rows, cap, rate, custom) {
     " passes in " +
     b.n +
     " runs. " +
-    (a.pass ? "The model uses unrounded rates. " : "No verified passes to price in the first sample. ") +
+    (a.pass
+      ? "The model uses unrounded rates. "
+      : "No verified passes to price in the first sample. ") +
     (custom
       ? "The comparison assumes no change in customer behavior."
       : "These trials repeat the same tasks, so this measures sensitivity to a different attempt, not demand from new customers.");

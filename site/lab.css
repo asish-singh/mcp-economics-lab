@@ -740,10 +740,15 @@ td a {
 .review .text {
   font-size: 15px;
 }
-#copied {
+.address {
+  overflow-wrap: anywhere;
+  color: #3520b3;
   font-size: 14px;
   display: block;
-  margin-top: 8px;
+  margin-top: 14px;
+}
+.address:hover {
+  text-decoration: underline;
 }
 .offer h3 {
   font-size: 26px;

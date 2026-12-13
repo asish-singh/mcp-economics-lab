@@ -60,11 +60,15 @@ python3 scripts/build.py
 
 Node 20+ is only needed for the browser-engine tests. Tests compare browser and Python calculations across all three configurations and the pooled sample. The build regenerates `site/panel.js` from the [336 derived observations](data/runs.csv). The site has no external runtime dependencies.
 
-## Commercial use
+## Applying the research
 
 **For software product leaders and PE operating teams.** Before deciding to bill for agent usage, pick an outcome the customer can verify. Agree on how retries, partial work and reversals count. Compare the proposed bill with today's bill on the same history, then test a separate period. Inspect the largest customer-level changes and the cost of serving failed runs before a rollout.
 
-I offer a [paid, single-workflow pricing review](docs/review.md) covering the billing event, four pricing options, delivery costs and a proposed launch test. [Contact Asish Singh on LinkedIn](https://www.linkedin.com/in/asishsingh) with your workflow and decision date. Please keep customer data out of messages and public issues.
+Use the [workflow checklist](docs/review.md) to design a test.
+
+## Get in touch
+
+Which outcome can your team verify? To compare notes, [start a conversation on GitHub](https://github.com/asish-singh/mcp-economics-lab/issues/new) or email Asish Singh at [asish.singh@alumni.ashoka.edu.in](mailto:asish.singh@alumni.ashoka.edu.in). GitHub issues are public. Please leave out customer data and confidential information.
 
 ## Sources and reuse
 

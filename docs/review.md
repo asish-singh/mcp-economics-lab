@@ -1,21 +1,19 @@
-# A pricing review for one AI workflow
+# Testing a pricing rule for one AI workflow
 
-**Decision** — Should the product include agent access in its plan, charge for attempts, or charge for a result the customer can verify?
+A product lead and a private equity operating partner can use this checklist to compare alternatives before changing a customer’s bill. [Read the sample decision memo](../site/pricing-memo.pdf).
 
-This paid review is for a software product lead or PE operating partner facing a specific launch, renewal or packaging decision. Start with one workflow, one accountable owner and one decision date. [Read a sample memo](../site/pricing-memo.pdf).
+## 1. Define the unit of work
 
-## What you receive
+For example, an agent might read five documents, retry an update twice and close one support ticket. The application sees the writes. The customer cares about resolution. Agree on what counts if the ticket reopens tomorrow. Decide how to count retries, duplicate requests, partial results and reversals. If both sides cannot verify a result, keep outcome billing hypothetical.
 
-1. **A definition of chargeable work.** Identify who pays, what they receive, who can verify it, and how to handle duplicates, timeouts, retries, reversals and disputes.
-2. **A pricing comparison.** Replay historical counts against the current plan and four usage rules. Inspect delivery costs, changes by customer segment and the largest bill increases. Where completion cannot be observed, document the measurement gap.
-3. **A decision memo and working session.** Choose a pilot rule, define success and stop conditions, and agree how to test it before changing invoices.
+## 2. Compare bills on the same history
 
-## What the team needs
+Have the product analyst identify one row per attempt, including failures. Use the [local simulator](../site/index.html) with just the number of calls and the verified outcome. Compare proposed charges with the existing plan inside the company. Include fixed fees, allowances and negotiated exceptions in that comparison. Review the largest increases by customer. Check the cost of serving unsuccessful runs as well as successful ones.
 
-For an initial conversation, share only the product category, workflow and deadline. For an analysis we agree on the minimum data needed and where it stays. The public calculator accepts just two numeric columns. A company analyst can use the local version without sharing logs. A private review may also require approved aggregate costs, contract terms and customer-level comparisons produced in your environment.
+## 3. Run a test before launch
 
-No data-room access is required for the public demo. Do not send secrets, transcripts, invoice data or customer identifiers through LinkedIn or GitHub. A review estimates scenarios from available evidence. It does not certify billing, forecast sales or guarantee savings.
+Set the rates using one complete billing period. Freeze them and compute hypothetical invoices for the next period while leaving real invoices untouched. Identify which customers would see a large change and why. Have the product, finance and support leads agree on acceptable changes in margin, customer spend and disputes before reviewing the results.
 
-## Request a scoped pilot
+## Compare notes
 
-[Contact Asish Singh on LinkedIn](https://www.linkedin.com/in/asishsingh). Include the decision, when you need it and what outcome the product can verify. Scope, delivery dates and fees are agreed before work starts.
+To discuss a workflow, [start a conversation on GitHub](https://github.com/asish-singh/mcp-economics-lab/issues/new) or email Asish Singh at [asish.singh@alumni.ashoka.edu.in](mailto:asish.singh@alumni.ashoka.edu.in). GitHub issues are public. A brief description of the decision is enough. Keep logs, customer identifiers, invoices and credentials in your own environment.
