@@ -55,3 +55,59 @@ test("no completions or no attempted calls", () => {
   assert.equal(r.capBill, 2);
   assert.equal(simulate(parse("calls,verified\n0,1"), 5, 1).baseline, 0);
 });
+
+const { sample, parseGroups, compare } = require("../site/impact.js");
+test("same total can hide higher bills and unprofitable groups", () => {
+  assert.equal(sample, fs.readFileSync("site/groups.csv", "utf8").trim());
+  const { fee, total, accounts } = compare(parseGroups(sample), 20, 2, "hybrid");
+  assert.equal(fee, 20);
+  assert.deepEqual([total.current, total.bill, total.cost, total.contribution], [200, 200, 106, 94]);
+  assert.deepEqual(
+    accounts.map((a) => [a.group, a.change, a.contribution]),
+    [
+      [1, 40, 63],
+      [3, 40, 56],
+      [2, -80, -25],
+    ],
+  );
+});
+test("hold period 1 fees constant when test behavior changes", () => {
+  const periods = parseGroups(sample.replace("2,1,10,1", "2,1,10,0"));
+  const hybrid = compare(periods, 20, 2, "hybrid");
+  assert.equal(hybrid.fee, 20);
+  assert.equal(hybrid.total.bill, 180);
+  assert.equal(compare(periods, 20, 2, "outcome").total.bill, 150);
+  assert.equal(compare(periods, 20, 2, "capped").total.bill, 120);
+});
+test("periods, numeric formats and bounds validated", () => {
+  for (const row of [
+    "2,0,5,1,1",
+    "2,1,1,1,-9",
+    "2,1,1,1,1.0000001",
+    "2,10,1,1,100000",
+    "3,1,1,0,1",
+    "1,customer,1,0,0",
+    "1,1,1,0,1,2",
+    "1,1,1000001,0,9",
+    "2,1,3,1,=2+3",
+  ])
+    assert.throws(() => parseGroups(sample + "\n" + row));
+  assert.throws(() => parseGroups(sample.split("\n").slice(0, 3).join("\n")));
+  assert.throws(() => parseGroups(sample + "\n2,1,0,1,0".repeat(50000)));
+});
+test("no price when training has no passes, and zero calls still have cost", () => {
+  const rows = parseGroups("period,group,calls,verified,cost_usd\n1,1,10,0,0\n2,3,0,1,0.000001");
+  assert.equal(compare(rows, 5, 3, "outcome"), null);
+  assert.equal(compare(rows, 5, 3, "hybrid"), null);
+  assert.equal(compare(rows, 5, 3, "capped").total.contribution, -0.0001);
+});
+test("group results add to the full period before rounding", () => {
+  for (const rule of ["hybrid", "outcome", "capped"])
+    for (const cap of [1, 20, 100])
+      for (const rate of [1, 100]) {
+        const p = parseGroups(sample.replace("1,1,12,1", "1,1,13,0"));
+        const { accounts, total } = compare(p, cap, rate, rule);
+        for (const key of ["cost", "bill", "current", "change", "contribution"])
+          assert(Math.abs(accounts.reduce((sum, r) => sum + r[key], 0) - total[key]) < 1e-7);
+      }
+});

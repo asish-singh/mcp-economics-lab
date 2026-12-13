@@ -10,3 +10,4 @@ node_modules/
 *.csv
 !data/runs.csv
 !site/example.csv
+!site/groups.csv

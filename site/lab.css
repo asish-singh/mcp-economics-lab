@@ -1264,3 +1264,108 @@ dialog input::file-selector-button {
     font-size: 12px;
   }
 }
+#groupError {
+  color: #9b3014;
+}
+#impact .caption {
+  font-size: 14px !important;
+  color: var(--lav);
+}
+#impact h3 {
+  font-size: clamp(24px, 2.5vw, 35px);
+  line-height: 1.14;
+  margin-top: 24px;
+  letter-spacing: -0.025em;
+}
+.group-actions,
+.impact-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.impact-controls label,
+.impact-controls select {
+  margin: 0;
+}
+.group-actions button {
+  color: var(--lav);
+  font-size: 16px;
+}
+#impact [hidden] {
+  display: none;
+}
+.scrollbox {
+  overflow: auto;
+}
+#groupTable {
+  min-width: 475px;
+  max-width: 920px;
+}
+#groupTable td,
+#groupTable th {
+  padding: 12px 7px;
+  white-space: nowrap;
+}
+#groupRows tr:last-child {
+  color: var(--lav);
+  font-weight: bold;
+}
+#groupRows .negative {
+  color: #ff9b76;
+}
+#impactNote,
+#stressReadout,
+.money h3,
+.chart-label,
+.chart-info {
+  overflow-wrap: anywhere;
+}
+#toImpact {
+  display: block;
+  margin-top: 10px;
+  color: var(--purple);
+  font-weight: 600;
+}
+#toImpact:hover {
+  text-decoration: underline;
+}
+@media (max-width: 620px) {
+  #groupTable {
+    min-width: 0;
+    display: block;
+  }
+  #groupTable thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #groupTable tbody {
+    display: block;
+  }
+  #groupTable tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid #55536b;
+    padding: 10px 0;
+    gap: 8px 4px;
+  }
+  #groupTable td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    border: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #groupTable td:before {
+    display: block;
+    content: attr(data-label);
+    color: #c8c6d6;
+    font-size: 12px;
+    font-weight: 400;
+  }
+}

@@ -25,6 +25,12 @@ The cap cuts the bill by 25.1%. Its share associated with failed runs barely mov
 
 These are historical, deliberately challenging Notion benchmark tasks. All prices are illustrative. The archive records task success, which a third-party software provider might never see. A failed run can include useful work. This study cannot establish customer failure rates, willingness to pay, cost to serve, or actual vendor bills.
 
+## What a portfolio total hides
+
+[Try the customer comparison](https://mcp-lab-preview.asishsingh.in/#impact). In a separate **fictional** example, both plans collect $2 and leave a 47% contribution after variable costs. Two groups see their bill double. The third pays $0.40 for work that costs $0.65 to deliver.
+
+The [two-period walkthrough](docs/groups.md) shows how to set fees on one period, freeze them and compare every group in the next period. Use the [five-column template](site/groups.csv) to replace the fictional data locally. Customer-level effects and costs cannot be inferred from the public benchmark.
+
 ## Try a workflow
 
 1. Open [the simulator](https://mcp-lab-preview.asishsingh.in/#simulator) or open `site/index.html` locally after downloading the repository.

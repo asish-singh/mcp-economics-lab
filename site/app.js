@@ -38,13 +38,12 @@ function linework() {
   }
 }
 function render() {
+  showImpact();
   const value = $("population").value,
     rate = +$("rate").value,
     cap = +$("cap").value;
   const rows =
-    value === "local"
-      ? localRows
-      : historyRows.filter((r) => value === "all" || r.model === +value);
+    value === "local" ? localRows : historyRows.filter((r) => value === "all" || r.model === +value);
   const d = lab.simulate(rows, cap, rate);
   stressTest(rows, cap, rate, value === "local");
   $("limit").value = cap;
@@ -122,18 +121,24 @@ function render() {
       fee === null ? "" : (fee / 100).toFixed(8),
     ]);
   }
-  $("decision").textContent = d.pass
-    ? "A " + precise(d.uplift) + " completion fee closes the gap."
-    : "No completion fee can be estimated.";
-  $("rationale").textContent = d.pass
-    ? "The cap removes " +
-      usd(d.extra) +
-      " in charges. Spread that amount across " +
-      fmt(d.pass) +
-      " verified " +
-      (d.pass === 1 ? "pass" : "passes") +
-      " to match the per-call bill. The hybrid and per-completion totals use unrounded fees. Check that your platform can verify the result before charging for it."
-    : "No run in this sample passed. Billing exclusively for completion would return $0. Check the outcome definition before selecting a price.";
+  $("decision").textContent =
+    d.pass && !d.extra
+      ? "The cap leaves the bill unchanged."
+      : d.pass
+        ? "A " + precise(d.uplift) + " completion fee closes the gap."
+        : "No completion fee can be estimated.";
+  $("rationale").textContent =
+    d.pass && !d.extra
+      ? "No run exceeds this cap. The hybrid needs no additional fee. Lower the cap to test a stricter limit."
+      : d.pass
+        ? "The cap removes " +
+          usd(d.extra) +
+          " in charges. Spread that amount across " +
+          fmt(d.pass) +
+          " verified " +
+          (d.pass === 1 ? "pass" : "passes") +
+          " to match the per-call bill. The hybrid and per-completion totals use unrounded fees. Check that your platform can verify the result before charging for it."
+        : "No run in this sample passed. Billing exclusively for completion would return $0. Check the outcome definition before selecting a price.";
 }
 function clearPrivate() {
   localRows = undefined;
@@ -144,6 +149,7 @@ function clearPrivate() {
 }
 $("reset").onclick = () => {
   clearPrivate();
+  clearGroups();
   $("holdout").value = 4;
   $("rate").value = 2;
   $("cap").value = 20;
@@ -180,16 +186,19 @@ $("file").onchange = async (e) => {
   }
 };
 $("download").onclick = () => {
+  saveCSV("mcp-pricing-comparison.csv", exportTable);
+};
+function saveCSV(filename, rows) {
   const a = document.createElement("a");
-  a.download = "mcp-pricing-comparison.csv";
+  a.download = filename;
   a.href = URL.createObjectURL(
-    new Blob([exportTable.map((line) => line.join(",")).join("\r\n") + "\r\n"], {
+    new Blob([rows.map((line) => line.join(",")).join("\r\n") + "\r\n"], {
       type: "text/csv",
     }),
   );
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-};
+}
 const display = (t) => t.replace("__", " / ").replaceAll("_", " ");
 function records() {
   const task = $("task").value;
@@ -199,13 +208,7 @@ function records() {
       a = document.createElement("a");
     const title = panel.tasks[row.task];
     a.href =
-      panel.base +
-      panel.models[row.model] +
-      "__notion/run-" +
-      row.trial +
-      "/" +
-      title +
-      "/meta.json";
+      panel.base + panel.models[row.model] + "__notion/run-" + row.trial + "/" + title + "/meta.json";
     a.textContent = models[row.model] + " · " + display(title);
     tr.insertCell().append(a);
     for (const v of [row.trial, row.calls, row.verified ? "Pass" : "Fail"])
@@ -218,8 +221,6 @@ $("task").onchange = records;
 $("inspect").ontoggle = () => {
   if ($("inspect").open) records();
 };
-linework();
-render();
 
 function stressTest(rows, cap, rate, custom) {
   const trial = +$("holdout").value;
@@ -284,3 +285,171 @@ function stressTest(rows, cap, rate, custom) {
       : "These trials repeat the same tasks, so this measures sensitivity to a different attempt, not demand from new customers.");
 }
 $("holdout").onchange = render;
+const exampleGroups = impact.parseGroups(impact.sample);
+let importedGroups, groupExport;
+
+function showImpact() {
+  const cap = +$("cap").value,
+    rate = +$("rate").value,
+    rule = $("rule").value;
+  const data = importedGroups || exampleGroups;
+  const result = impact.compare(data, cap, rate, rule);
+  const source = importedGroups ? "Local groups" : "Fictional example";
+  $("groupSource").textContent =
+    source +
+    " · " +
+    fmt(data[0].length) +
+    (data[0].length === 1 ? " run" : " runs") +
+    " to set prices · " +
+    fmt(data[1].length) +
+    (data[1].length === 1 ? " run" : " runs") +
+    " to test";
+  $("groupClear").hidden = !importedGroups;
+  $("groupRows").replaceChildren();
+  $("groupSave").hidden = $("groupTable").hidden = !result;
+  groupExport = undefined;
+  if (!result) {
+    $("impactTitle").textContent = "No verified passes in period 1.";
+    $("impactNote").textContent =
+      "A completion price needs at least one success. Select Capped to compare calls alone.";
+    $("groupCaveat").textContent = "";
+    return;
+  }
+  const { fee, accounts, total } = result;
+  const rises = accounts.filter((a) => a.change > 1e-7).length;
+  const below = accounts.filter((a) => a.contribution < -1e-7).length;
+  const sign = (x) => (x > 1e-7 ? "+" : "") + usd(Math.abs(x) < 1e-7 ? 0 : x);
+  const terms =
+    rule === "outcome"
+      ? precise(fee) + " per pass"
+      : usd(rate) +
+        " per call up to " +
+        cap +
+        " per run" +
+        (rule === "hybrid" ? " plus " + precise(fee) + " per pass" : "");
+  const billChange =
+    accounts.length === 1
+      ? rises
+        ? "The group pays more."
+        : "The bill does not increase."
+      : fmt(rises) +
+        " of " +
+        fmt(accounts.length) +
+        " groups " +
+        (rises === 1 ? "pays" : "pay") +
+        " more.";
+  const coverage =
+    below === 0
+      ? "Charges cover variable costs."
+      : below === 1
+        ? "One group falls below cost."
+        : fmt(below) + " fall below cost.";
+  $("impactTitle").textContent = billChange + " " + coverage;
+  $("impactNote").textContent =
+    "At " +
+    terms +
+    ", period 2 charges " +
+    (Math.abs(total.change) < 1e-7
+      ? "stay at " + usd(total.current)
+      : "move from " + usd(total.current) + " to " + usd(total.bill)) +
+    ". After variable costs, that leaves " +
+    usd(total.contribution) +
+    (total.bill ? " (" + share(total.contribution, total.bill) + ")" : "") +
+    ".";
+  for (const r of [...accounts.slice(0, 10), total]) {
+    const tr = $("groupRows").insertRow();
+    for (const text of [
+      r.group,
+      usd(r.current),
+      usd(r.bill),
+      sign(r.change),
+      usd(r.cost),
+      usd(r.contribution),
+    ]) {
+      const cell = tr.insertCell();
+      cell.textContent = text;
+      cell.dataset.label = $("groupTable").tHead.rows[0].cells[cell.cellIndex].textContent;
+    }
+    if (r.contribution < -1e-7) tr.lastChild.classList.add("negative");
+  }
+  $("groupCaveat").textContent =
+    (accounts.length > 10
+      ? "Showing 10 groups with the largest dollar changes. Totals and download include every group. "
+      : "") +
+    "Groups sorted by bill change. Costs include failed runs. Figures use unrounded prices and exclude fixed costs, tax and changes in behavior.";
+  groupExport = () => {
+    const out = [
+      [
+        "source",
+        "period",
+        "group",
+        "runs",
+        "passes",
+        "rule",
+        "rate_usd",
+        "cap",
+        "pass_fee_usd",
+        "per_call_usd",
+        "proposed_usd",
+        "change_usd",
+        "cost_usd",
+        "after_cost_usd",
+      ],
+    ];
+    for (const r of accounts) {
+      out.push([
+        source,
+        2,
+        r.group,
+        r.runs,
+        r.passes,
+        rule,
+        (rate / 100).toFixed(2),
+        rule === "outcome" ? "" : cap,
+        (fee / 100).toFixed(8),
+        ...[r.current, r.bill, r.change, r.cost, r.contribution].map((x) => (x / 100).toFixed(8)),
+      ]);
+    }
+    saveCSV("mcp-group-comparison.csv", out);
+  };
+}
+function clearGroups() {
+  importedGroups = undefined;
+  $("groupFile").value = "";
+  $("groupError").textContent = "";
+  $("rule").value = "hybrid";
+}
+$("rule").onchange = showImpact;
+$("groupOpen").onclick = () => {
+  $("groupError").textContent = "";
+  $("groupImport").showModal();
+};
+$("groupClear").onclick = () => {
+  clearGroups();
+  showImpact();
+  $("groupOpen").focus();
+};
+$("groupSave").onclick = () => groupExport?.();
+$("groupFile").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    if (f.size > 1000000) throw Error("The file must be 1 MB or smaller.");
+    const data = impact.parseGroups(await f.text());
+    if (!$("groupImport").open) return;
+    importedGroups = data;
+    showImpact();
+    $("groupImport").close();
+    $("rule").focus();
+  } catch (err) {
+    $("groupError").textContent = err.message;
+  } finally {
+    e.target.value = "";
+  }
+};
+$("toImpact").onclick = () => {
+  $("impact").open = true;
+};
+if (location.hash === "#impact") $("impact").open = true;
+linework();
+render();

@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="lab.css" />
     <script src="panel.js" defer></script>
     <script src="engine.js" defer></script>
+    <script src="impact.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -81,9 +82,7 @@
             <div class="receipt-row"><span>Rate per call</span><span>$0.02</span></div>
             <div class="dashes"></div>
             <div class="receipt-row"><span>Passed runs</span><span>$27.54</span></div>
-            <div class="receipt-row">
-              <span>Failed runs</span><span class="highlight">$86.86</span>
-            </div>
+            <div class="receipt-row"><span>Failed runs</span><span class="highlight">$86.86</span></div>
             <div class="dashes"></div>
             <div class="receipt-row big"><span>Total</span><span>$114.40</span></div>
             <div class="barcode"></div>
@@ -105,8 +104,8 @@
               whole task fails.
             </p>
             <p>
-              These are historical stress tests. The results describe this sample, not the failure
-              rate of agents in production.
+              These are historical stress tests. The results describe this sample, not the failure rate
+              of agents in production.
             </p>
           </div>
         </div>
@@ -122,11 +121,14 @@
           <span>24.1%</span><span>75.9%</span>
         </div>
         <div class="insight">
-          <strong>What surprised us</strong>
+          <strong>What a cap changes</strong>
           <p>
-            Limiting the bill to 20 calls per run cuts the total charge by <b>25.1%</b>. The share
-            tied to failed runs actually rises from <b>75.9% to 76.7%</b>. The cap limits a long
-            run’s cost, regardless of whether it succeeds.
+            Limiting the bill to 20 calls per run cuts the total charge by <b>25.1%</b>. The share tied
+            to failed runs rises from <b>75.9% to 76.7%</b>. The cap limits the bill for a long run,
+            regardless of whether it succeeds.
+            <a id="toImpact" href="#impact"
+              >See how the same total can hide a higher bill for one customer →</a
+            >
           </p>
         </div>
       </section>
@@ -138,8 +140,8 @@
           </div>
           <h2>Same work. Different bills.</h2>
           <p class="helper">
-            Change the rules while keeping the agent’s behavior fixed. All prices are illustrative,
-            in US dollars.
+            Change the rules while keeping the agent’s behavior fixed. All prices are illustrative, in
+            US dollars.
           </p>
           <noscript
             >Turn on JavaScript to run the interactive comparison or use the Python tool on
@@ -162,8 +164,7 @@
               </div>
               <input type="range" min="1" max="100" step="1" value="2" id="rate" />
               <div class="control">
-                <label for="cap">Billable calls per run</label
-                ><output id="limit" for="cap">20</output>
+                <label for="cap">Billable calls per run</label><output id="limit" for="cap">20</output>
               </div>
               <input type="range" min="1" max="100" step="1" value="20" id="cap" />
               <p class="fine">The cap stops charges. The agent can keep working.</p>
@@ -204,6 +205,56 @@
             <div id="stressTable" aria-live="polite"></div>
             <p id="stressReadout"></p>
           </details>
+          <details class="stress" id="impact">
+            <summary>Which customers pay more? Do charges cover delivery?</summary>
+            <p>
+              Use the call price and cap above on separate data. Start with fictional groups or use your
+              own CSV. Set fees in period 1. Compare bills and delivery costs in period 2.
+            </p>
+            <div class="impact-controls">
+              <label for="rule">Compare per call with</label>
+              <select id="rule">
+                <option value="hybrid">Hybrid</option>
+                <option value="capped">Capped</option>
+                <option value="outcome">Per completion</option>
+              </select>
+            </div>
+            <p class="caption" id="groupSource"></p>
+            <div id="impactResult" aria-live="polite">
+              <h3 id="impactTitle"></h3>
+              <p id="impactNote"></p>
+              <div
+                class="scrollbox"
+                tabindex="0"
+                role="region"
+                aria-label="Period 2 bills and variable costs"
+              >
+                <table id="groupTable">
+                  <thead>
+                    <tr>
+                      <th>Group</th>
+                      <th>Per call</th>
+                      <th>Proposed</th>
+                      <th>Change</th>
+                      <th>Cost</th>
+                      <th>After cost</th>
+                    </tr>
+                  </thead>
+                  <tbody id="groupRows"></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="caption" id="groupCaveat"></p>
+            <div class="group-actions">
+              <button class="text" type="button" id="groupOpen">
+                <svg><use href="#lock" /></svg> Use group CSV
+              </button>
+              <button class="text" type="button" id="groupSave">
+                Download results <svg><use href="#down" /></svg>
+              </button>
+              <button class="text" type="button" id="groupClear" hidden>Clear local groups ↺</button>
+            </div>
+          </details>
         </div>
       </section>
       <section id="method" class="wrap method">
@@ -217,8 +268,8 @@
           <div>
             <h2>Check the math.</h2>
             <p>
-              Each run links to its original record. The lab uses call counts and task results only.
-              You can reproduce the comparison offline.
+              Each run links to its original record. The lab uses call counts and task results only. You
+              can reproduce the comparison offline.
             </p>
             <a
               href="https://github.com/asish-singh/mcp-economics-lab/blob/main/data/runs.csv"
@@ -230,9 +281,9 @@
             <details>
               <summary>What counts as a call?</summary>
               <p>
-                Model Context Protocol (MCP) lets AI agents use external software tools. We count
-                each attempted tool call with a matching response, including retries. We do not
-                assume each action succeeded, cost the same to serve, or was actually billed.
+                Model Context Protocol (MCP) lets AI agents use external software tools. We count each
+                attempted tool call with a matching response, including retries. We do not assume each
+                action succeeded, cost the same to serve, or was actually billed.
                 <a href="https://docs.zapier.com/mcp/overview/usage">Zapier’s billing rules</a>, for
                 example, distinguish successful calls from failed calls.
               </p>
@@ -243,20 +294,18 @@
                 We chose three configurations with four trials each in the September 2025
                 <a href="https://huggingface.co/datasets/Jakumetsu/mcpmark-trajectory-log"
                   >MCPMark archive</a
-                >. Each attempted all 28 Notion tasks. We kept all 336 runs, including 11 with no
-                calls. The
-                <a href="https://github.com/eval-sys/mcpmark">benchmark verifier</a> supplied each
-                pass or fail. Different models, tasks and customers can produce very different
-                results.
+                >. Each attempted all 28 Notion tasks. We kept all 336 runs, including 11 with no calls.
+                The <a href="https://github.com/eval-sys/mcpmark">benchmark verifier</a> supplied each
+                pass or fail. Different models, tasks and customers can produce very different results.
               </p>
             </details>
             <details>
               <summary>Can vendors observe a completed task?</summary>
               <p>
                 Sometimes only the customer can tell. A platform might see an updated record without
-                knowing whether an agent finished a larger job. Tie payment to a verifiable event,
-                such as an approved update, and agree on retries, reversals and a dispute window
-                before charging.
+                knowing whether an agent finished a larger job. Tie payment to a verifiable event, such
+                as an approved update, and agree on retries, reversals and a dispute window before
+                charging.
               </p>
             </details>
             <details>
@@ -295,8 +344,8 @@
           <span class="mono">Get in touch &nbsp; / &nbsp; Asish Singh</span>
           <h2>How do you price<br />agent work?</h2>
           <p>
-            I’d like to hear from software teams and private equity operators testing how to charge
-            for AI. What can your customer verify?
+            I’d like to hear from software teams and private equity operators testing how to charge for
+            AI. What can your customer verify?
           </p>
           <div class="actions">
             <a class="btn primary" href="mailto:asish.singh@alumni.ashoka.edu.in"
@@ -331,8 +380,7 @@
       <a class="brand" href="#main"
         ><img src="mark.svg" alt="" width="28" height="28" />MCP Economics Lab</a
       ><span
-        >By <a href="https://github.com/asish-singh">Asish Singh</a> &nbsp; · &nbsp; December
-        2026</span
+        >By <a href="https://github.com/asish-singh">Asish Singh</a> &nbsp; · &nbsp; December 2026</span
       ><a href="#main" class="text">Back to top ↑</a>
     </footer>
     <dialog id="importer" aria-labelledby="dialog-title">
@@ -342,8 +390,8 @@
       </div>
       <h2 id="dialog-title">Try your own runs</h2>
       <p>
-        Use a plain CSV with two whole numbers per row. Enter the attempted calls and whether the
-        run passed (1) or failed (0).
+        Use a plain CSV with two whole numbers per row. Enter the attempted calls and whether the run
+        passed (1) or failed (0).
       </p>
       <pre>
 calls,verified
@@ -353,16 +401,37 @@ calls,verified
         >Download sample CSV <svg><use href="#down" /></svg
       ></a>
       <p class="note">
-        Up to 50,000 runs or 1 MB. Leave out names, prompts and IDs. The file stays in this tab.
-        Reset or reload to clear it.
+        Up to 50,000 runs or 1 MB. Leave out names, prompts and IDs. The file stays in this tab. Reset
+        or reload to clear it.
       </p>
-      <input
-        type="file"
-        id="file"
-        accept=".csv,text/csv"
-        aria-label="Select your run history CSV"
-      />
+      <input type="file" id="file" accept=".csv,text/csv" aria-label="Select your run history CSV" />
       <p id="error" role="alert"></p>
+    </dialog>
+    <dialog id="groupImport" aria-labelledby="groupTitle">
+      <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+      <div class="kicker">
+        <svg><use href="#lock" /></svg> Local processing
+      </div>
+      <h2 id="groupTitle">Compare groups</h2>
+      <p>
+        Use one row per attempt, including failures, in two comparable periods. Use a made-up number for
+        each group. Leave out customer names and real identifiers.
+      </p>
+      <a class="text" href="groups.csv" download
+        >Download fictional example <svg><use href="#down" /></svg
+      ></a>
+      <p class="note">
+        Use the five headers in the example, in order. Period 1 sets prices and period 2 tests them.
+        Group numbers run from 1 to 9999. Calls range from 0 to 1,000,000. Verified is 1 for a pass or 0
+        for a failure. Enter variable delivery cost per run in USD from 0 to 99999.999999, up to six
+        decimal places.
+      </p>
+      <p class="note">
+        Up to 50,000 runs and 1 MB. This separate comparison stays in the tab. Clear local groups or
+        reset to discard.
+      </p>
+      <input type="file" id="groupFile" accept=".csv,text/csv" aria-label="Select group CSV" />
+      <p role="alert" id="groupError"></p>
     </dialog>
   </body>
 </html>
