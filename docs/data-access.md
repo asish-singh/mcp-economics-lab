@@ -36,3 +36,24 @@ The first command counts 11 runs and 200 attempts after removing one duplicate e
 Use only extracts authorized for this purpose. Keep keys, logs, the derived counts and downloads inside the approved environment. Never put names, transcripts, tool arguments, prompts, secrets or real customer records in the repository. Numeric summaries can still be sensitive. The default ignore rules reduce accidental commits but cannot protect data copied elsewhere.
 
 If you only have counts and a verified result, skip the script. Create a file with the header `calls,verified` as in the [simple example](../site/example.csv). Without a reliable outcome, measure usage and improve instrumentation before testing completion fees.
+
+## Compare against current charges
+
+A per-call estimate can overstate today's bill when a plan bundles usage. To check this, keep the same proposal and replace only the comparison baseline. Use the two fictional exports above and the [fictional charges](../examples/fictional-charges.csv). After running the preparation step, run this command from the repository root.
+
+```sh
+python3 -m scripts.reconcile examples/fictional-runs.csv examples/fictional-calls.csv examples/fictional-charges.csv private/demo/impact.csv
+```
+
+For a real analysis, have finance compute the charge attributable to this same workflow in period 2, after relevant discounts and allowances. Use the same opaque account keys as in the run register. Provide one nonnegative USD total per period 2 account, including zeros, with at most two decimal places. Exclude unrelated subscription fees and taxes consistently. A missing amount is unknown. Never substitute zero just to complete the table. If the workflow has no separable price, agree on an allocation or keep the comparison hypothetical.
+
+The script rejects missing, duplicate or unmatched accounts. It sets the proposed rate on period 1 exactly as the simulator does. It compares the proposal to the supplied amounts without recalibrating. Output uses the temporary group numbers and omits source keys. Use a new output path each time. Options include `--rule per_call`, `--rule capped`, `--rule hybrid` (default), `--rule outcome`, `--cents 2` and `--cap 20`.
+
+| Fictional group | Current charge | Proposed hybrid | Change | What to examine |
+|---|---:|---:|---:|---|
+| 1 | $0.00 | $0.80 | +$0.80 | A new charge for previously included work |
+| 3 | $0.70 | $0.80 | +$0.10 | An increase of 14.3% |
+| 2 | $1.00 | $0.40 | −$0.60 | Proposed charges fall below the $0.65 cost |
+| Total | $1.70 | $2.00 | +$0.30 | An increase of 17.6% |
+
+The same proposal appeared revenue-neutral against the hypothetical per-call baseline. The additional evidence changes that conclusion. This comparison relies on the approved amounts. It cannot reconstruct contract language, model refunds or verify an actual invoice. No invoice is issued.

@@ -39,6 +39,8 @@ The public study needs no private access. For a company analysis, an analyst can
 python3 scripts/prepare.py examples/fictional-runs.csv examples/fictional-calls.csv private/demo
 ```
 
+**What if the current plan includes an allowance?** The [offline comparison with current charges](docs/data-access.md#compare-against-current-charges) uses a separate, approved amount for each group. In the fictional example, the same $2 proposal now replaces $1.70 of existing charges. One group would be charged for the first time.
+
 ## Try a workflow
 
 1. Open [the simulator](https://mcp-lab-preview.asishsingh.in/#simulator) or open `site/index.html` locally after downloading the repository.

@@ -26,7 +26,7 @@ def records(path, fields):
             yield number, row
 
 
-def prepare(runs_path, calls_path):
+def join_records(runs_path, calls_path):
     """Inputs stay local. The output preserves order within each period."""
     runs, groups = {}, {}
     for number, (run, account, period, result, cost) in records(
@@ -55,7 +55,13 @@ def prepare(runs_path, calls_path):
         if len(attempts) > 1000000:
             raise ValueError("Too many calls in one run")
     ordered = sorted(runs.values(), key=lambda r: r.period)
-    return [(r.period, r.group, len(r.attempts), r.verified, r.cost) for r in ordered], duplicates
+    rows = [(r.period, r.group, len(r.attempts), r.verified, r.cost) for r in ordered]
+    return rows, duplicates, groups
+
+
+def prepare(runs_path, calls_path):
+    rows, duplicates, _ = join_records(runs_path, calls_path)
+    return rows, duplicates
 
 
 def write_files(rows, directory):

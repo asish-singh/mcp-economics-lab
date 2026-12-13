@@ -111,3 +111,20 @@ test("group results add to the full period before rounding", () => {
           assert(Math.abs(accounts.reduce((sum, r) => sum + r[key], 0) - total[key]) < 1e-7);
       }
 });
+test("browser and offline proposal agree with different current charges", () => {
+  const py = `import json
+from pathlib import Path
+from scripts.reconcile import compare
+files=[Path("examples") / ("fictional-"+s+".csv") for s in ["runs","calls","charges"]]
+print(json.dumps([[rule, cap, cents, compare(*files,rule,cap,cents)]
+    for rule in ["capped","hybrid","outcome"] for cap,cents in [(20,2),(7,11),(100,1)]],default=float))`;
+  const results = JSON.parse(execFileSync("python3", ["-c", py]));
+  for (const [rule, cap, cents, rows] of results) {
+    const { accounts } = compare(parseGroups(sample), cap, cents, rule);
+    for (const r of rows) {
+      const account = accounts.find((a) => a.group === r.group);
+      assert(Math.abs(account.bill - r.proposed_usd * 100) < 1e-7);
+      assert(Math.abs(account.contribution - r.after_cost_usd * 100) < 1e-7);
+    }
+  }
+});
