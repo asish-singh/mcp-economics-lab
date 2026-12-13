@@ -31,6 +31,14 @@ These are historical, deliberately challenging Notion benchmark tasks. All price
 
 The [two-period walkthrough](docs/groups.md) shows how to set fees on one period, freeze them and compare every group in the next period. Use the [five-column template](site/groups.csv) to replace the fictional data locally. Customer-level effects and costs cannot be inferred from the public benchmark.
 
+## Where does the data come from?
+
+The public study needs no private access. For a company analysis, an analyst can join a run register to verified outcomes and distinct tool attempts inside the company. [Follow the data preparation guide](docs/data-access.md) to reproduce the fictional example, reconcile totals and identify missing evidence. The lab never connects to customer systems.
+
+```sh
+python3 scripts/prepare.py examples/fictional-runs.csv examples/fictional-calls.csv private/demo
+```
+
 ## Try a workflow
 
 1. Open [the simulator](https://mcp-lab-preview.asishsingh.in/#simulator) or open `site/index.html` locally after downloading the repository.

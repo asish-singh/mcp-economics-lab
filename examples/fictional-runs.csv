@@ -1,0 +1,12 @@
+run_key,account_key,period,verified,cost_usd
+job1,tenant1,1,1,0.10
+job2,tenant1,1,1,0.06
+job3,tenant2,1,0,0.65
+job4,tenant3,1,1,0.08
+job5,tenant3,1,1,0.05
+job6,tenant1,2,1,0.09
+job7,tenant1,2,1,0.08
+job8,tenant2,2,0,0.65
+job9,tenant3,2,0,0.09
+job10,tenant3,2,1,0.10
+job11,tenant3,2,1,0.05
