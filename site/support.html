@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#16132f" />
+    <title>When does the cheaper AI agent cost more? · AMI Research</title>
+    <meta
+      name="description"
+      content="Explore the cost of failed retail support tasks across 1,824 archived runs and a separate local refund experiment."
+    />
+    <link rel="icon" href="ami.svg" />
+    <link rel="stylesheet" href="support.css" />
+    <script defer src="support-data.js"></script>
+    <script defer src="support.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a
+            class="logo"
+            aria-label="AI Margin Intelligence home"
+            href="index.html"
+            ><img width="70" height="34" src="ami.svg" alt="AMI" /></a
+          ><a href="#refund">Refund test ↓</a
+          ><a
+            href="https://github.com/asish-singh/mcp-economics-lab/blob/main/docs/support.md"
+            >Methods ↗</a
+          >
+        </nav>
+        <div class="hero">
+          <div class="tag">Field study 01 &nbsp; / &nbsp; Retail support</div>
+          <h1>When does the cheaper AI agent cost more?</h1>
+          <p>
+            In 456 matched attempts per model, GPT-4.1 cost $20.27 more than GPT-4.1 mini
+            and recorded 37 more passes. How much would your team spend fixing a
+            miss?
+          </p>
+        </div>
+        <div class="amount">
+          <span class="tag">Break-even per failure</span><strong>$0.55</strong
+          ><span>Based on historical agent spend</span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Please enable JavaScript for the interactive results.</noscript>
+      <section id="archive">
+        <div class="tag">
+          01 &nbsp; / &nbsp; Sierra τ²-bench &nbsp; · &nbsp; June 2025 archive
+        </div>
+        <h2>Put a price on rework.</h2>
+        <p>
+          Four agents faced the same 114 simulated retail tasks four times each.
+          We used the agent costs and outcomes in the original paper archive.
+          The tasks have since changed. We use the costs recorded at the time.
+        </p>
+        <div class="lab">
+          <div class="knob">
+            <label for="cost">Assumed cost per failure</label>
+            <output id="dollars" for="cost">$1.00</output>
+            <input
+              id="cost"
+              type="range"
+              min="0"
+              max="10"
+              value="1"
+              step=".01"
+            />
+            <div class="ticks"><span>$0</span><span>$10</span></div>
+            <div class="presets">
+              <button data-price="0">No rework</button
+              ><button data-price="1">$1</button
+              ><button data-price="5">$5</button
+              ><button data-price="10">$10</button>
+            </div>
+            <p>
+              One flat penalty per missed task. Set your own estimate for
+              follow-up time or lost value. Recovery was not observed.
+            </p>
+          </div>
+          <div class="bars">
+            <h3>Cost for 456 attempts</h3>
+            <div class="key">
+              <span>Agent spend</span><span>Assumed rework</span>
+            </div>
+            <div id="plot"></div>
+          </div>
+        </div>
+        <p id="winner" aria-live="polite"></p>
+        <div class="scroll">
+          <table>
+            <caption>
+              Observed runs only · no rework included
+            </caption>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Passes / 456</th>
+                <th>All four / 114</th>
+                <th>Agent spend</th>
+                <th>Spend / pass</th>
+              </tr>
+            </thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          “All four” counts tasks the agent passed in every trial. Spend per
+          pass includes failed attempts. The simulated user’s cost is excluded.
+        </p>
+        <h3>The choice depends on the work.</h3>
+        <p>
+          GPT-4.1 passed 78 attempts that mini missed. Mini passed 41 that
+          GPT-4.1 missed. They both failed 77. At $1 per failure, GPT-4.1 saves
+          $16.73 across this sample. Resampling whole tasks puts the middle 95%
+          of estimated savings between a 1.4¢ loss and an 8.8¢ gain per attempt.
+        </p>
+        <details>
+          <summary>Explore all 114 tasks</summary>
+          <p>
+            Each mark shows a trial in seed order. A filled circle means a
+            benchmark pass. A dash means a miss.
+          </p>
+          <div class="scroll grid">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>4.1 mini</th>
+                  <th>4.1</th>
+                  <th>o4-mini</th>
+                  <th>Sonnet 3.7</th>
+                </tr>
+              </thead>
+              <tbody id="trials"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="refund">
+        <div class="tag">
+          02 &nbsp; / &nbsp; Microsoft STATE-Bench &nbsp; · &nbsp; Local
+          experiment
+        </div>
+        <h2>Who should calculate the refund?</h2>
+        <p>
+          We replayed every public customer support training trace with a
+          confirmed return. We held the actions fixed and asked a local Qwen3
+          1.7B model for just the refund amount. A second version checked the
+          same proposal against the fee rules before submitting it.
+        </p>
+        <div class="toggle" role="group" aria-label="Refund information">
+          <button data-view="quote" aria-pressed="true">
+            Net quote visible</button
+          ><button data-view="parts" aria-pressed="false">Fees only</button>
+        </div>
+        <p id="condition"></p>
+        <div class="scroll">
+          <table>
+            <caption>
+              48 cases · 56 refund decisions · 3 seeds per condition
+            </caption>
+            <thead>
+              <tr>
+                <th>Execution</th>
+                <th>Correct amounts / 168</th>
+                <th>State passes / 144</th>
+                <th>All three / 48</th>
+              </tr>
+            </thead>
+            <tbody id="replay"></tbody>
+          </table>
+        </div>
+        <p id="finding" aria-live="polite"></p>
+        <h3>A simpler option tied the rule check.</h3>
+        <p>
+          Copying the simulator’s quote directly produced 56 correct amounts out
+          of 56, with no model call for the amount. It matched the checked
+          version on every case. Both passed 40 of 48 distinct cases. Where a
+          reliable quote is already available, test direct use first.
+        </p>
+        <p class="note">
+          Passing the state check means the final simulated records matched the
+          benchmark’s requirements. The model did not choose the item, decide
+          eligibility, seek consent or talk to a customer. An accurate refund
+          can coexist with other record errors.
+        </p>
+        <details>
+          <summary>Explore the 48 refund cases</summary>
+          <p>
+            State passes out of three. The checked column applies the same
+            arithmetic in both conditions. Open a task to inspect the public
+            training trace.
+          </p>
+          <div class="scroll grid">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Quote</th>
+                  <th>Fees only</th>
+                  <th>Checked</th>
+                </tr>
+              </thead>
+              <tbody id="cases"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section class="readout">
+        <div class="tag">For the deal team</div>
+        <h2>What would change the renewal decision?</h2>
+        <p>
+          Ask for the supplier’s failure rate by workflow, the cost of human
+          follow-up and a demonstration of which decisions require its
+          proprietary software. Test the same customer cases on a credible
+          alternative before assigning a price premium.
+        </p>
+        <p>
+          Both studies use simulated retail tasks. They cannot establish a
+          vendor’s performance, a buyer’s willingness to pay or an investment
+          valuation.
+        </p>
+        <a href="underwrite.html">Open the earnings review ↗</a>
+      </section>
+      <footer>
+        <h3>Reproduce the work</h3>
+        <p>
+          Independent research by Asish Singh. The two studies use different
+          tasks and scoring rules. Compare approaches within each study only.
+        </p>
+        <div>
+          <a
+            href="https://github.com/asish-singh/mcp-economics-lab/tree/main/data/support"
+            >Results CSVs ↗</a
+          ><a
+            href="https://github.com/asish-singh/mcp-economics-lab/blob/main/docs/support.md"
+            >Code and methods ↗</a
+          ><a href="mailto:asish.singh@alumni.ashoka.edu.in">Email Asish ↗</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

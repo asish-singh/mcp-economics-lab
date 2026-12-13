@@ -15,3 +15,6 @@ node_modules/
 !examples/fictional-calls.csv
 !examples/fictional-charges.csv
 !site/beacon.csv
+!data/support/refund_scores.csv
+!data/support/refund_predictions.csv
+!data/support/retail.csv

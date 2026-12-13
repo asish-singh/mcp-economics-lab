@@ -12,6 +12,7 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - run: node --test tests/*.test.cjs
       - run: node --check site/underwrite.js
+      - run: node --check site/support.js
       - run: node --check site/scenes.js
       - run: node --check site/app.js
       - run: node --check site/motion.js

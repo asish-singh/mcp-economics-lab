@@ -14,6 +14,15 @@ Which AI features cost more to deliver than customers pay? Compare customer bill
 
 Open `site/index.html` locally or use the [staging site](https://mcp-lab-preview.asishsingh.in/). The [illustrative model](site/margin-model.js) runs on your device with fixed fictional inputs. It does not connect to billing systems. Contribution excludes overhead. These scenarios are separate from the historical MCP study below.
 
+## Public retail support experiments
+
+[**Explore both studies**](https://mcp-lab-preview.asishsingh.in/support.html) · [Reproduction instructions](docs/support.md) · [Numerical results](data/support)
+
+- In 1,824 archived Sierra τ²-bench runs, GPT-4.1 cost $20.27 more than mini over 456 matched attempts each and recorded 37 more passes. Their costs cross when a missed task carries about $0.55 in additional expense. Try your own failure cost.
+- In a separate local experiment with Microsoft STATE-Bench, our Qwen3-1.7B run proposed 39 incorrect amounts in 168 decisions even with the net quote visible. A deterministic check corrected them. Copying the simulator’s quote directly matched the checked result on all 48 cases.
+
+These are simulations. The first study uses June 2025 data. The second isolates one field on fixed training traces. Neither measures a commercial product or actual customer savings.
+
 ## AI deal underwriting
 
 [**Open the AI earnings review**](https://mcp-lab-preview.asishsingh.in/underwrite.html) · [Data preparation and methodology](docs/underwriting.md)
