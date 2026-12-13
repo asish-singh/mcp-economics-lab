@@ -8,7 +8,7 @@ For example, an agent might read five documents, retry an update twice and close
 
 ## 2. Compare bills on the same history
 
-Have the product analyst identify one row per attempt, including failures. Use the [simulator](https://mcp-lab-preview.asishsingh.in/#simulator) with just the number of calls and the verified outcome. Use the [group comparison](groups.md) to test changes in spending and cost coverage. Compare proposed charges with the existing plan inside the company. Include fixed fees, allowances and negotiated exceptions in that comparison. Review the largest increases by customer. Check the cost of serving unsuccessful runs as well as successful ones.
+Have the product analyst identify one row per attempt, including failures. Use the [simulator](https://mcp-lab-preview.asishsingh.in/replay.html#simulator) with just the number of calls and the verified outcome. Use the [group comparison](groups.md) to test changes in spending and cost coverage. Compare proposed charges with the existing plan inside the company. Include fixed fees, allowances and negotiated exceptions in that comparison. Review the largest increases by customer. Check the cost of serving unsuccessful runs as well as successful ones.
 
 ## 3. Run a test before launch
 

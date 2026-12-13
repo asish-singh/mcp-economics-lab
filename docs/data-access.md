@@ -13,7 +13,7 @@ python3 replay.py --csv private/demo/runs.csv
 
 The first command counts 11 runs and 200 attempts after removing one duplicate event. It writes two files without the original keys. It refuses to overwrite an existing directory.
 
-- Open `site/index.html` locally. Choose **Use my own CSV** and select `private/demo/runs.csv` for the pooled analysis. The browser's simple sensitivity test uses row order and a 75% split.
+- Open `site/replay.html` locally. Choose **Use my own CSV** and select `private/demo/runs.csv` for the pooled analysis. The browser's simple sensitivity test uses row order and a 75% split.
 - Expand **Which customers pay more?** and choose **Use group CSV** with `private/demo/groups.csv`. This uses the exact period boundary. The output should match the [fictional example](groups.md).
 
 ## What needs to exist inside the company

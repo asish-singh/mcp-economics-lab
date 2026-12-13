@@ -10,7 +10,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests
-      - run: node --test tests/engine.test.cjs
+      - run: node --test tests/*.test.cjs
+      - run: node --check site/scenes.js
       - run: node --check site/app.js
       - run: node --check site/motion.js
       - run: git diff --exit-code

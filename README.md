@@ -1,14 +1,30 @@
-# MCP Economics Lab
+# AI Margin Intelligence for Private Equity
 
-[**Open the pricing simulator**](https://mcp-lab-preview.asishsingh.in/) · [Sample decision memo (PDF)](site/pricing-memo.pdf) · [Dataset](data/runs.csv) · [Methods](docs/method.md)
+[**Explore the illustrated case**](https://mcp-lab-preview.asishsingh.in/) · [Try the simulator](https://mcp-lab-preview.asishsingh.in/#lab) · [Decision memo (PDF)](site/beacon.pdf) · [Fictional accounts (CSV)](site/beacon.csv)
 
-[![Who pays when an AI agent fails? 336 agent runs, 5,720 tool calls and four ways to charge for the same work.](site/preview.png)](https://mcp-lab-preview.asishsingh.in/)
+[![AI Margin Intelligence for Private Equity](site/ami-preview.jpg)](https://mcp-lab-preview.asishsingh.in/)
+
+Which AI features cost more to deliver than customers pay? Compare customer bills with model, tool and human review costs before the next renewal. Test whether changing the workflow or changing the price would improve monthly contribution.
+
+**Beacon is a fictional software company.** Its AI support feature bills $50,000 each month. Delivery costs rise from $22,000 to $30,000, taking contribution margin from 56% to 40%. Five accounts cost $4,000 more than they pay in October.
+
+- **Reduce retries.** Avoid half of $6,000 in repeat spend and add $1,200 for review. Monthly contribution rises by $1,800 if quality holds and spend actually falls.
+- **Raise prices.** An $800 increase for five accounts adds $4,000 if all renew. Losing two would instead reduce monthly contribution by $2,400 if costs persist.
+- **Hold terms.** Double usage at flat prices and linear costs, and $20,000 of monthly contribution becomes a $10,000 loss.
+
+Open `site/index.html` locally or use the [staging site](https://mcp-lab-preview.asishsingh.in/). The [illustrative model](site/margin-model.js) runs on your device with fixed fictional inputs. It does not connect to billing systems. Contribution excludes overhead. These scenarios are separate from the historical MCP study below.
+
+## MCP Economics Lab
+
+[**Open the pricing simulator**](https://mcp-lab-preview.asishsingh.in/replay.html) · [Sample decision memo (PDF)](site/pricing-memo.pdf) · [Dataset](data/runs.csv) · [Methods](docs/method.md)
+
+[![Who pays when an AI agent fails? 336 agent runs, 5,720 tool calls and four ways to charge for the same work.](site/preview.png)](https://mcp-lab-preview.asishsingh.in/replay.html)
 
 An agent can call a tool successfully and still leave the job unfinished. If you run a software product that other agents use through the Model Context Protocol (MCP), which part of that work should your customer pay for?
 
 This lab replays the same runs through four billing rules. It shows what each rule charges, how much of that bill comes from unfinished work, and how much the total changes when the completion rate shifts. You can test anonymous counts in your browser or use the Python CLI. No sign-in, API key or package installation.
 
-[Explore the 336 runs](https://mcp-lab-preview.asishsingh.in/#study). Select a bar to replay a run, pause at any call, and open the source record. Each replay uses the benchmark’s call count and outcome. The timing and two-cent rate are illustrative. The animated meter is drawn locally and respects reduced-motion settings.
+[Explore the 336 runs](https://mcp-lab-preview.asishsingh.in/replay.html#study). Select a bar to replay a run, pause at any call, and open the source record. Each replay uses the benchmark’s call count and outcome. The timing and two-cent rate are illustrative. The animated meter is drawn locally and respects reduced-motion settings.
 
 ## A cap lowers the bill. Does it solve the problem?
 
@@ -29,7 +45,7 @@ These are historical, deliberately challenging Notion benchmark tasks. All price
 
 ## What a portfolio total hides
 
-[Try the customer comparison](https://mcp-lab-preview.asishsingh.in/#impact). In a separate **fictional** example, both plans collect $2 and leave a 47% contribution after variable costs. Two groups see their bill double. The third pays $0.40 for work that costs $0.65 to deliver.
+[Try the customer comparison](https://mcp-lab-preview.asishsingh.in/replay.html#impact). In a separate **fictional** example, both plans collect $2 and leave a 47% contribution after variable costs. Two groups see their bill double. The third pays $0.40 for work that costs $0.65 to deliver.
 
 The [two-period walkthrough](docs/groups.md) shows how to set fees on one period, freeze them and compare every group in the next period. Use the [five-column template](site/groups.csv) to replace the fictional data locally. Customer-level effects and costs cannot be inferred from the public benchmark.
 
@@ -45,7 +61,7 @@ python3 scripts/prepare.py examples/fictional-runs.csv examples/fictional-calls.
 
 ## Try a workflow
 
-1. Open [the simulator](https://mcp-lab-preview.asishsingh.in/#simulator) or open `site/index.html` locally after downloading the repository.
+1. Open [the simulator](https://mcp-lab-preview.asishsingh.in/replay.html#simulator) or open `site/replay.html` locally after downloading the repository.
 2. Adjust the price and cap. Switch models or choose **Use my own CSV**. The browser processes the two numeric columns locally. Private rows never need to enter the repository.
 3. Expand the test below the chart to see what happens when prices stay fixed on different runs. Download the comparison for your pricing discussion.
 
@@ -72,7 +88,7 @@ The machine-readable output uses cents. The static site and CLI both run without
 
 ```sh
 python3 -m unittest discover -s tests
-node --test tests/engine.test.cjs
+node --test tests/*.test.cjs
 python3 scripts/build.py
 ```
 

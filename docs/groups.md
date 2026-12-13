@@ -1,6 +1,6 @@
 # Who pays more when the total stays flat?
 
-[Open the two-period comparison](https://mcp-lab-preview.asishsingh.in/#impact) or open `site/index.html` locally and expand **Which customers pay more?** under the simulator. This is a separate experiment. It uses fictional groups because the benchmark has no customer accounts or delivery costs.
+[Open the two-period comparison](https://mcp-lab-preview.asishsingh.in/replay.html#impact) or open `site/replay.html` locally and expand **Which customers pay more?** under the simulator. This is a separate experiment. It uses fictional groups because the benchmark has no customer accounts or delivery costs.
 
 Keep the default price of $0.02 per attempt, a cap of 20 and the hybrid rule. The [fictional example](../site/groups.csv) has 100 calls, 60 capped calls and four completions in period 1. Moving the $0.80 difference to the four completions sets a $0.20 fee. Freeze that fee in period 2.
 
